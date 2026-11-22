@@ -1,0 +1,17 @@
+router bgp 520
+ bgp router-id 26.26.26.26
+ bgp log-neighbor-changes
+ neighbor 10.50.255.23 remote-as 520
+ neighbor 10.50.255.23 description IBGP_PEER_R23
+ neighbor 10.50.255.23 update-source Loopback0
+ neighbor 10.50.255.23 next-hop-self
+ neighbor 10.50.255.24 remote-as 520
+ neighbor 10.50.255.24 description IBGP_PEER_R24
+ neighbor 10.50.255.24 update-source Loopback0
+ neighbor 10.50.255.24 next-hop-self
+ neighbor 10.50.255.25 remote-as 520
+ neighbor 10.50.255.25 description IBGP_PEER_R25
+ neighbor 10.50.255.25 update-source Loopback0
+ neighbor 10.50.255.25 next-hop-self
+ neighbor 172.20.20.13 remote-as 2042
+ neighbor 172.20.20.13 description SPB_Loc

@@ -1,0 +1,15 @@
+router bgp 301
+ bgp router-id 21.21.21.21
+ bgp log-neighbor-changes
+ neighbor 172.20.20.5 remote-as 1001
+ neighbor 172.20.20.5 description MOW_Loc
+ neighbor 172.20.20.22 remote-as 520
+ neighbor 172.20.20.22 description TRIADA
+ neighbor 172.20.20.26 remote-as 101
+ neighbor 172.20.20.26 description KITORN
+ !
+ address-family ipv4
+  neighbor 172.20.20.5 activate
+  neighbor 172.20.20.22 activate
+  neighbor 172.20.20.26 activate
+ exit-address-family

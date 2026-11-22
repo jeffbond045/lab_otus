@@ -1,0 +1,7 @@
+*.unl
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+**/secrets*

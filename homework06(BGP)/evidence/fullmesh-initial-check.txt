@@ -1,0 +1,46 @@
+22.11.2026 — Дополнительные проверки ДЗ №1 BGP
+
+R23#show ip bgp summary
+BGP router identifier 23.23.23.23, local AS number 520
+BGP table version is 1, main routing table version 1
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.50.255.24    4          520       2       2        1    0    0 00:00:07        0
+10.50.255.25    4          520       2       2        1    0    0 00:00:14        0
+10.50.255.26    4          520       2       2        1    0    0 00:00:03        0
+172.20.20.17    4          101       0       0        1    0    0 never    Active
+
+R25#show ip bgp summary
+BGP router identifier 25.25.25.25, local AS number 520
+BGP table version is 1, main routing table version 1
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.50.255.23    4          520       3       3        1    0    0 00:01:01        0
+10.50.255.24    4          520       3       2        1    0    0 00:00:52        0
+10.50.255.26    4          520       2       2        1    0    0 00:00:51        0
+
+R24#show ip bgp summary
+BGP router identifier 24.24.24.24, local AS number 520
+BGP table version is 1, main routing table version 1
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.50.255.23    4          520       4       4        1    0    0 00:01:28        0
+10.50.255.25    4          520       4       4        1    0    0 00:01:27        0
+10.50.255.26    4          520       4       4        1    0    0 00:01:26        0
+172.20.20.9     4         2042       0       0        1    0    0 never    Active
+172.20.20.21    4          301       0       0        1    0    0 never    Active
+
+R26#show ip bgp summary
+BGP router identifier 26.26.26.26, local AS number 520
+BGP table version is 1, main routing table version 1
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.50.255.23    4          520       5       4        1    0    0 00:01:57        0
+10.50.255.24    4          520       4       4        1    0    0 00:01:59        0
+10.50.255.25    4          520       5       4        1    0    0 00:01:59        0
+172.20.20.13    4         2042       0   [вывод пользователя обрывается здесь]
+
+Комментарий: ответные внешние BGP-пиры на момент вывода преднамеренно выключены, их связность проверялась ранее.
+
+R18#ping 10.10.255.15 source Loopback0 repeat 100
+Sending 100, 100-byte ICMP Echos to 10.10.255.15, timeout is 2 seconds:
+Packet sent with a source address of 10.20.255.24
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Success rate is 100 percent (100/100), round-trip min/avg/max = 1/1/2 ms

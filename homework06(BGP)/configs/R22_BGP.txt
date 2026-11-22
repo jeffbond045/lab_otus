@@ -1,0 +1,15 @@
+router bgp 101
+ bgp router-id 22.22.22.22
+ bgp log-neighbor-changes
+ neighbor 172.20.20.1 remote-as 1001
+ neighbor 172.20.20.1 description MOW_Loc
+ neighbor 172.20.20.18 remote-as 520
+ neighbor 172.20.20.18 description TRIADA
+ neighbor 172.20.20.25 remote-as 301
+ neighbor 172.20.20.25 description LAMAS
+ !
+ address-family ipv4
+  neighbor 172.20.20.1 activate
+  neighbor 172.20.20.18 activate
+  neighbor 172.20.20.25 activate
+ exit-address-family
