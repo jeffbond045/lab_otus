@@ -1,0 +1,37 @@
+digraph bgp {
+ graph [rankdir=TB, bgcolor="white", pad="0.34", nodesep="0.45", ranksep="0.8", fontname="DejaVu Sans", fontsize=12, labelloc=t, label="OTUS BGP HW2 — логические соседства и два аплинка СПБ"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#cbd5e1", penwidth=1.2, margin="0.13,0.11"];
+ edge [fontname="DejaVu Sans", fontsize=9, arrowsize=0.65];
+ subgraph cluster_msk {label="МОСКВА · AS 1001\nLOCAL_PREF 200 через Ламас"; style="rounded,filled"; fillcolor="#eff6ff"; color="#bfdbfe";
+ R14[label="R14\nLo0 10.10.255.14", fillcolor="#dbeafe"];
+ R15[label="R15\nLo0 10.10.255.15", fillcolor="#dbeafe"];
+ R14->R15 [dir=none, color="#2563eb", style=dashed, label="iBGP · next-hop-self"];
+ }
+ subgraph cluster_transit {label="ТРАНЗИТНЫЕ ПРОВАЙДЕРЫ"; style="rounded,filled"; fillcolor="#f8fafc"; color="#cbd5e1";
+ R22[label="R22 · Киторн\nAS 101",fillcolor="#f1f5f9"];
+ R21[label="R21 · Ламас\nAS 301",fillcolor="#f1f5f9"];
+ {rank=same;R22;R21;}
+ }
+ subgraph cluster_triada {label="ТРИАДА · AS 520\nIS-IS L2 underlay · RR cluster-id 10.50.255.100"; style="rounded,filled"; fillcolor="#ecfdf5"; color="#99f6e4";
+ R23[label="R23 · RR1\n10.50.255.23",fillcolor="#ccfbf1"];
+ R26[label="R26 · RR2\n10.50.255.26",fillcolor="#ccfbf1"];
+ R24[label="R24 · client\n10.50.255.24",fillcolor="#dcfce7"];
+ R25[label="R25 · client\n10.50.255.25",fillcolor="#dcfce7"];
+ {rank=same; R23;R26;}
+ {rank=same; R24;R25;}
+ R23->R26 [dir=none, style=dashed,color="#0d9488",label="iBGP non-client"];
+ R23->R24 [dir=none,style=dashed,color="#0d9488",label="RR client"];
+ R23->R25 [dir=none,style=dashed,color="#0d9488"];
+ R26->R24 [dir=none,style=dashed,color="#0d9488"];
+ R26->R25 [dir=none,style=dashed,color="#0d9488",label="RR client"];
+ }
+ subgraph cluster_spb {label="САНКТ-ПЕТЕРБУРГ · AS 2042\neBGP Multipath: maximum-paths 2";style="rounded,filled";fillcolor="#fff7ed";color="#fdba74";
+ R18[label="R18\nLo0 10.20.255.24",fillcolor="#fed7aa",penwidth=2,color="#ea580c"];
+ }
+ R14->R22 [dir=none,color="#64748b",penwidth=2,label="eBGP"];
+ R15->R21 [dir=none,color="#f59e0b",penwidth=2.5,label="eBGP · приоритет"];
+ R22->R23 [dir=none,color="#64748b",penwidth=2,label="eBGP"];
+ R21->R24 [dir=none,color="#64748b",penwidth=2,label="eBGP"];
+ R24->R18 [dir=none,color="#ea580c",penwidth=3,label="eBGP №1\n172.20.20.10 / E0/2"];
+ R26->R18 [dir=none,color="#ea580c",penwidth=3,label="eBGP №2\n172.20.20.14 / E0/3"];
+}
