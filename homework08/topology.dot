@@ -1,0 +1,26 @@
+graph G {
+ graph [layout=neato, overlap=false, splines=true, bgcolor="white", pad="0.35", outputorder=edgesfirst];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#A8BBD0", penwidth=1.3, margin="0.16,0.11", fillcolor="#EFF6FC", fontcolor="#172C43"];
+ edge [fontname="DejaVu Sans", color="#60758E", fontsize=9, penwidth=2];
+ R14 [pos="0,2.4!",label="R14\nМосква", fillcolor="#DCEEFF"];
+ R15 [pos="0,0.1!",label="R15\nМосква", fillcolor="#DCEEFF"];
+ R22 [pos="3,2.4!",label="R22\nКиторн · AS101", fillcolor="#FFF0D7"];
+ R21 [pos="3,0.1!",label="R21\nЛамас · AS301", fillcolor="#FFF0D7"];
+ R23 [pos="6,3!",label="R23\nТриада · AS520", fillcolor="#E0F3EA"];
+ R24 [pos="6,1!",label="R24\nТриада", fillcolor="#E0F3EA"];
+ R25 [pos="8,3!",label="R25\nТриада", fillcolor="#E0F3EA"];
+ R26 [pos="8,1!",label="R26\nТриада", fillcolor="#E0F3EA"];
+ R18 [pos="11,2!",label="R18\nСПБ · AS2042", fillcolor="#E7E1FF"];
+ R14 -- R15 [color="#1C78B8",style=dashed,label="iBGP"];
+ R14 -- R22 [label="eBGP"];
+ R15 -- R21 [label="eBGP"];
+ R22 -- R21 [label="eBGP"];
+ R22 -- R23 [label="eBGP"];
+ R21 -- R24 [label="eBGP"];
+ R23 -- R24 [color="#2D8B68",style=dashed];
+ R23 -- R25 [color="#2D8B68",style=dashed];
+ R24 -- R26 [color="#2D8B68",style=dashed];
+ R25 -- R26 [color="#2D8B68",style=dashed];
+ R24 -- R18 [label="eBGP"];
+ R26 -- R18 [label="eBGP"];
+}
